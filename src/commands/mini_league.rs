@@ -7,7 +7,7 @@ use clap::Args;
 
 #[derive(Debug, Args)]
 pub struct MiniLeagueArgs {
-    /// League ID
+    /// League ID (find with `fplr my-leagues`)
     league_id: u32,
     /// Highlight your entry ID
     #[arg(short, long)]

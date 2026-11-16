@@ -12,8 +12,10 @@ pub struct FixtureArgs {
 enum FixtureCommands {
     /// Show fixture difficulty rating
     Fdr {
+        /// Filter by team (full name, short name like "ARS", or team ID)
         #[arg(short, long)]
         team: Option<String>,
+        /// Number of fixtures to show per team
         #[arg(short, long, default_value = "5")]
         limit: usize,
         /// Start from this gameweek
@@ -32,7 +34,7 @@ enum FixtureCommands {
     Results {},
     /// Show detailed points summary for a specific fixture
     Show {
-        /// Fixture ID
+        /// Fixture ID (find with `fplr fixture list`)
         id: u64,
     },
     /// Show mathematically calculated Fixture Swings

@@ -24,7 +24,7 @@ const TOUGH_FDR_THRESHOLD: f64 = 3.5;
 
 #[derive(Debug, Args)]
 pub struct BuyArgs {
-    /// Player ID to sell (repeatable); limits candidates to the same position and budget
+    /// Player ID to sell (repeatable, find with `fplr my-team`); limits candidates to the same position and budget
     #[arg(short, long = "out", value_name = "ID")]
     out: Vec<u64>,
 

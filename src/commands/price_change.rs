@@ -14,7 +14,7 @@ pub struct PriceChangeArgs {
     #[arg(long)]
     fall: bool,
 
-    /// Filter by team name
+    /// Filter by team (full name, short name like "ARS", or team ID)
     #[arg(short, long)]
     team: Option<String>,
 

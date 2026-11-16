@@ -13,7 +13,7 @@ pub struct PlayerArgs {
 enum PlayerCommands {
     /// Show player availability (injuries, suspensions, etc.)
     Availability {
-        /// Filter by team name
+        /// Filter by team (full name, short name like "ARS", or team ID)
         #[arg(short, long)]
         team: Option<String>,
         /// Filter by player name
@@ -34,32 +34,40 @@ enum PlayerCommands {
     },
     /// Compare two players side-by-side
     Compare {
-        /// First player ID
+        /// First player ID (find with `fplr player list --name <NAME>`)
         id1: u64,
         /// Second player ID
         id2: u64,
     },
     /// Show a player's performance in previous seasons
     History {
-        /// Player ID
+        /// Player ID (find with `fplr player list --name <NAME>`)
         player_id: u64,
     },
     /// Show players
     List {
+        /// Sort by metric
         #[arg(short, long, default_value = "points")]
         sort: SortBy,
+        /// Filter by position
         #[arg(short, long)]
         position: Option<Position>,
+        /// Number of players to show
         #[arg(short, long, default_value = "20")]
         limit: usize,
+        /// Filter by team (full name, short name like "ARS", or team ID)
         #[arg(short, long)]
         team: Option<String>,
+        /// Filter by player name (partial match, accents ignored)
         #[arg(short, long)]
         name: Option<String>,
+        /// Filter by region (name, ISO code like "BR" or "BRA", or region ID)
         #[arg(short, long)]
         region: Option<String>,
+        /// Minimum cost (e.g. 5.5)
         #[arg(long)]
         min_cost: Option<f64>,
+        /// Maximum cost (e.g. 7.5)
         #[arg(long)]
         max_cost: Option<f64>,
         /// Show only available players
@@ -73,7 +81,7 @@ enum PlayerCommands {
     },
     /// Show set piece takers (penalties, free kicks, corners)
     SetPiece {
-        /// Filter by team name
+        /// Filter by team (full name, short name like "ARS", or team ID)
         #[arg(short, long)]
         team: Option<String>,
         /// Filter by set piece type
@@ -82,7 +90,9 @@ enum PlayerCommands {
     },
     /// Show player summary
     Show {
+        /// Player ID (find with `fplr player list --name <NAME>`)
         player_id: u64,
+        /// Show points per gameweek as a line chart
         #[arg(short, long)]
         graph: bool,
         /// Show xG/xA/xGI/xGC stats
@@ -97,13 +107,13 @@ enum PlayerCommands {
     },
     /// Show talisman players
     Talisman {
-        /// Filter by team name
+        /// Filter by team (full name, short name like "ARS", or team ID)
         #[arg(short, long)]
         team: Option<String>,
     },
     /// Show player performance trends with sparklines
     Trend {
-        /// Filter by team name
+        /// Filter by team (full name, short name like "ARS", or team ID)
         #[arg(short, long)]
         team: Option<String>,
         /// Filter by position
@@ -115,8 +125,10 @@ enum PlayerCommands {
         /// Number of recent gameweeks to show
         #[arg(short, long, default_value = "5")]
         weeks: usize,
+        /// Minimum cost (e.g. 5.5)
         #[arg(long)]
         min_cost: Option<f64>,
+        /// Maximum cost (e.g. 7.5)
         #[arg(long)]
         max_cost: Option<f64>,
     },
@@ -125,7 +137,7 @@ enum PlayerCommands {
         /// Sort by metric
         #[arg(short, long, default_value = "xa")]
         sort: XaSortBy,
-        /// Filter by team name
+        /// Filter by team (full name, short name like "ARS", or team ID)
         #[arg(short, long)]
         team: Option<String>,
         /// Filter by position
@@ -140,7 +152,7 @@ enum PlayerCommands {
         /// Sort by metric
         #[arg(short, long, default_value = "xg")]
         sort: XgSortBy,
-        /// Filter by team name
+        /// Filter by team (full name, short name like "ARS", or team ID)
         #[arg(short, long)]
         team: Option<String>,
         /// Filter by position
@@ -155,7 +167,7 @@ enum PlayerCommands {
         /// Sort by metric
         #[arg(short, long, default_value = "xgc")]
         sort: XgcSortBy,
-        /// Filter by team name
+        /// Filter by team (full name, short name like "ARS", or team ID)
         #[arg(short, long)]
         team: Option<String>,
         /// Filter by position
@@ -170,7 +182,7 @@ enum PlayerCommands {
         /// Sort by metric
         #[arg(short, long, default_value = "xgi")]
         sort: XgiSortBy,
-        /// Filter by team name
+        /// Filter by team (full name, short name like "ARS", or team ID)
         #[arg(short, long)]
         team: Option<String>,
         /// Filter by position
