@@ -93,18 +93,10 @@ pub async fn print_expected_stat_table(
 
     // Sort by selected metric descending
     match sort {
-        StatSort::Actual => {
-            players.sort_by(|a, b| b.4.partial_cmp(&a.4).unwrap_or(std::cmp::Ordering::Equal))
-        }
-        StatSort::Expected => {
-            players.sort_by(|a, b| b.5.partial_cmp(&a.5).unwrap_or(std::cmp::Ordering::Equal))
-        }
-        StatSort::Diff => {
-            players.sort_by(|a, b| b.6.partial_cmp(&a.6).unwrap_or(std::cmp::Ordering::Equal))
-        }
-        StatSort::Ratio => {
-            players.sort_by(|a, b| b.7.partial_cmp(&a.7).unwrap_or(std::cmp::Ordering::Equal))
-        }
+        StatSort::Actual => players.sort_by(|a, b| b.4.total_cmp(&a.4)),
+        StatSort::Expected => players.sort_by(|a, b| b.5.total_cmp(&a.5)),
+        StatSort::Diff => players.sort_by(|a, b| b.6.total_cmp(&a.6)),
+        StatSort::Ratio => players.sort_by(|a, b| b.7.total_cmp(&a.7)),
     }
 
     println!(

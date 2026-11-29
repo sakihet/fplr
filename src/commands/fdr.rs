@@ -202,8 +202,7 @@ fn display_all_teams_fdr(
             // Tie-break by name: `team_map` is a HashMap, so ties would
             // otherwise come out in a different order on every run
             avg(a)
-                .partial_cmp(&avg(b))
-                .unwrap()
+                .total_cmp(&avg(b))
                 .then_with(|| a.1.name.cmp(&b.1.name))
         });
     } else {

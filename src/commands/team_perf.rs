@@ -180,7 +180,7 @@ pub async fn handle_team_perf(gw: Option<u32>, last: usize) -> Result<()> {
     }
 
     // Sort by average points (descending)
-    team_stats.sort_by(|a, b| b.3.partial_cmp(&a.3).unwrap());
+    team_stats.sort_by(|a, b| b.3.total_cmp(&a.3));
 
     // Print header
     let mut header = format!(

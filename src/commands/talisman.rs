@@ -124,7 +124,7 @@ pub async fn handle_talisman(team_opt: Option<String>) -> Result<()> {
         }
 
         // Sort by percentage descending
-        results.sort_by(|a, b| b.6.partial_cmp(&a.6).unwrap_or(std::cmp::Ordering::Equal));
+        results.sort_by(|a, b| b.6.total_cmp(&a.6));
 
         println!(
             "{:<team_w$}  {:<name_w$}  {:<top_w$}  {:>id_w$}  {:>pts_w$}  {:>tpts_w$}  {:>pct_w$}",
