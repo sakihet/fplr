@@ -74,10 +74,7 @@ pub async fn handle_team_availability() -> Result<()> {
         };
         // Tie-break by name: the source is a HashMap, so ties would otherwise
         // come out in a different order on every run
-        b_pct
-            .partial_cmp(&a_pct)
-            .unwrap()
-            .then_with(|| a.name.cmp(&b.name))
+        b_pct.total_cmp(&a_pct).then_with(|| a.name.cmp(&b.name))
     });
 
     let team_w = WIDTH_TEAM_NAME;

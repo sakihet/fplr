@@ -21,7 +21,7 @@ pub async fn handle_xgi(
         expected_label: "xGI",
         actual_width: WIDTH_STAT,
         actual_fn: |p| (p.goals_scored + p.assists) as f64,
-        expected_fn: |p| p.expected_goal_involvements.parse().unwrap_or(0.0),
+        expected_fn: |p| p.expected_goal_involvements,
     };
 
     print_expected_stat_table(sort, team_opt, pos_opt, limit, spec).await

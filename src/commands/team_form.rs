@@ -26,7 +26,7 @@ pub async fn handle_team_form(sort_by: &TeamFormSortBy) -> Result<()> {
             continue;
         }
 
-        let form: f64 = player.form.parse().unwrap_or(0.0);
+        let form = player.form;
 
         *team_total_form.entry(player.team).or_insert(0.0) += form;
 
@@ -97,21 +97,11 @@ pub async fn handle_team_form(sort_by: &TeamFormSortBy) -> Result<()> {
 
     // Sort
     match sort_by {
-        TeamFormSortBy::Defender => {
-            results.sort_by(|a, b| b.4.partial_cmp(&a.4).unwrap_or(std::cmp::Ordering::Equal))
-        }
-        TeamFormSortBy::Forward => {
-            results.sort_by(|a, b| b.2.partial_cmp(&a.2).unwrap_or(std::cmp::Ordering::Equal))
-        }
-        TeamFormSortBy::Goalkeeper => {
-            results.sort_by(|a, b| b.5.partial_cmp(&a.5).unwrap_or(std::cmp::Ordering::Equal))
-        }
-        TeamFormSortBy::Midfielder => {
-            results.sort_by(|a, b| b.3.partial_cmp(&a.3).unwrap_or(std::cmp::Ordering::Equal))
-        }
-        TeamFormSortBy::Total => {
-            results.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap_or(std::cmp::Ordering::Equal))
-        }
+        TeamFormSortBy::Defender => results.sort_by(|a, b| b.4.total_cmp(&a.4)),
+        TeamFormSortBy::Forward => results.sort_by(|a, b| b.2.total_cmp(&a.2)),
+        TeamFormSortBy::Goalkeeper => results.sort_by(|a, b| b.5.total_cmp(&a.5)),
+        TeamFormSortBy::Midfielder => results.sort_by(|a, b| b.3.total_cmp(&a.3)),
+        TeamFormSortBy::Total => results.sort_by(|a, b| b.1.total_cmp(&a.1)),
     }
 
     println!(

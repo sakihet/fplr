@@ -15,6 +15,7 @@ enum TeamCommands {
     Availability,
     /// Show team form based on total player form
     Form {
+        /// Sort by metric
         #[arg(short, long, default_value = "total")]
         sort: TeamFormSortBy,
     },
@@ -22,11 +23,13 @@ enum TeamCommands {
     FplRank {},
     /// Show team home/away performance stats
     Ha {
+        /// Sort by metric
         #[arg(short, long, default_value = "hpts")]
         sort: TeamHaSortBy,
     },
     /// Show teams
     List {
+        /// Sort by metric
         #[arg(short, long, default_value = "pos")]
         sort: TeamSortBy,
     },

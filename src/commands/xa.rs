@@ -21,7 +21,7 @@ pub async fn handle_xa(
         expected_label: "xA",
         actual_width: WIDTH_COST,
         actual_fn: |p| p.assists as f64,
-        expected_fn: |p| p.expected_assists.parse().unwrap_or(0.0),
+        expected_fn: |p| p.expected_assists,
     };
 
     print_expected_stat_table(sort, team_opt, pos_opt, limit, spec).await

@@ -12,6 +12,9 @@ use crate::models::{Position, SortBy};
 use clap::{CommandFactory, Parser, Subcommand};
 use clap_complete::{Shell, generate};
 
+const REQUIRES_MANAGER_ID: &str =
+    "Requires a manager ID: run `fplr config set manager-id <ID>` first.";
+
 #[derive(Parser, Debug)]
 #[command(version, about, long_about = None)]
 struct Args {
@@ -28,6 +31,7 @@ struct Args {
 #[derive(Subcommand, Debug)]
 enum Commands {
     /// Show replacement candidates for my team (position, budget, club limit)
+    #[command(after_help = REQUIRES_MANAGER_ID)]
     Buy(commands::BuyArgs),
     /// Manage the HTTP response cache
     Cache(commands::CacheArgs),
@@ -43,10 +47,13 @@ enum Commands {
         /// Maximum ownership threshold (%)
         #[arg(long, default_value = "10.0")]
         max_sel: f64,
+        /// Sort by metric
         #[arg(short, long, default_value = "points")]
         sort: SortBy,
+        /// Filter by position
         #[arg(short, long)]
         position: Option<Position>,
+        /// Number of players to show
         #[arg(short, long, default_value = "20")]
         limit: usize,
     },
@@ -67,6 +74,7 @@ enum Commands {
         /// Specific Gameweek (defaults to current)
         #[arg(short, long)]
         gw: Option<u32>,
+        /// Number of players to show
         #[arg(short, long, default_value = "20")]
         limit: usize,
     },
@@ -88,7 +96,7 @@ enum Commands {
     #[command(name = "my-leagues")]
     MyLeagues(commands::MyLeaguesArgs),
     /// Show my team
-    #[command(name = "my-team")]
+    #[command(name = "my-team", after_help = REQUIRES_MANAGER_ID)]
     MyTeam(commands::MyTeamArgs),
     /// Show a manager's team picks for a specific event
     Pick {
@@ -103,6 +111,7 @@ enum Commands {
     #[command(name = "price-change")]
     PriceChange(commands::PriceChangeArgs),
     /// Show sell candidates from my team (availability, fixtures, minutes)
+    #[command(after_help = REQUIRES_MANAGER_ID)]
     Sell(commands::SellArgs),
     /// Show status
     Status {},

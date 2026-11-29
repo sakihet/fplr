@@ -42,11 +42,7 @@ pub async fn handle_fixture_summary(fixture_id: u64) -> Result<()> {
             if explain.fixture == fixture_id {
                 // Live xG is a gameweek total, not per fixture
                 if let Some(element) = element_map.get(&live_element.id) {
-                    let xg = live_element
-                        .stats
-                        .expected_goals
-                        .parse::<f64>()
-                        .unwrap_or(0.0);
+                    let xg = live_element.stats.expected_goals;
                     if element.team == target_fixture.team_h {
                         home_xg += xg;
                     } else if element.team == target_fixture.team_a {

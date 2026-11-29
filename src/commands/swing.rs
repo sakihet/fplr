@@ -115,8 +115,8 @@ pub async fn handle_swing(args: SwingArgs) -> Result<()> {
         }
     }
 
-    positive_swings.sort_by(|a, b| a.diff.partial_cmp(&b.diff).unwrap());
-    negative_swings.sort_by(|a, b| b.diff.partial_cmp(&a.diff).unwrap());
+    positive_swings.sort_by(|a, b| a.diff.total_cmp(&b.diff));
+    negative_swings.sort_by(|a, b| b.diff.total_cmp(&a.diff));
 
     println!(
         "Fixture Swings starting at GW{} (Window: {} GWs, Threshold: {:.1})\n",

@@ -39,7 +39,7 @@ pub async fn handle_history_past(player_id: u64) -> Result<()> {
             s.end_cost as f64 / 10.0
         );
         println!(
-            "{:<WIDTH_SEASON$} {:>WIDTH_POINTS$} {:>WIDTH_COST_RANGE$} {:>WIDTH_MINUTES$} {:>WIDTH_STR$} {:>WIDTH_STR$} {:>WIDTH_STR$} {:>WIDTH_STR$} {:>WIDTH_STAT$} {:>WIDTH_STAT$} {:>WIDTH_STAT$}",
+            "{:<WIDTH_SEASON$} {:>WIDTH_POINTS$} {:>WIDTH_COST_RANGE$} {:>WIDTH_MINUTES$} {:>WIDTH_STR$} {:>WIDTH_STR$} {:>WIDTH_STR$} {:>WIDTH_STR$} {:>WIDTH_STAT$.2} {:>WIDTH_STAT$.2} {:>WIDTH_STAT$.2}",
             s.season_name,
             s.total_points,
             cost_range,
@@ -63,7 +63,7 @@ pub async fn handle_history_past(player_id: u64) -> Result<()> {
 
     for s in &past {
         println!(
-            "{:<WIDTH_SEASON$} {:>WIDTH_STAT_SMALL$} {:>WIDTH_STAT_SMALL$} {:>WIDTH_STR$} {:>WIDTH_STR$} {:>WIDTH_STR$} {:>WIDTH_STR$} {:>WIDTH_STR$} {:>WIDTH_STAT$}",
+            "{:<WIDTH_SEASON$} {:>WIDTH_STAT_SMALL$} {:>WIDTH_STAT_SMALL$} {:>WIDTH_STR$} {:>WIDTH_STR$} {:>WIDTH_STR$} {:>WIDTH_STR$} {:>WIDTH_STR$} {:>WIDTH_STAT$.2}",
             s.season_name,
             s.saves,
             s.goals_conceded,
@@ -85,7 +85,7 @@ pub async fn handle_history_past(player_id: u64) -> Result<()> {
 
     for s in &past {
         println!(
-            "{:<WIDTH_SEASON$} {:>WIDTH_STAT_SMALL$} {:>WIDTH_STAT$} {:>WIDTH_STAT$} {:>WIDTH_STAT$} {:>WIDTH_STAT$} {:>WIDTH_STAT$}",
+            "{:<WIDTH_SEASON$} {:>WIDTH_STAT_SMALL$} {:>WIDTH_STAT$} {:>WIDTH_STAT$.1} {:>WIDTH_STAT$.1} {:>WIDTH_STAT$.1} {:>WIDTH_STAT$.1}",
             s.season_name, s.bonus, s.bps, s.influence, s.creativity, s.threat, s.ict_index
         );
     }

@@ -8,7 +8,7 @@ use clap::Args;
 
 #[derive(Debug, Args)]
 pub struct TransferHistoryArgs {
-    /// Manager ID (uses configured ID if not provided)
+    /// Manager ID (defaults to the one set via `fplr config set manager-id <ID>`)
     #[arg(short, long)]
     manager_id: Option<u64>,
 }

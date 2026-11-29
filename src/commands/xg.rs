@@ -21,7 +21,7 @@ pub async fn handle_xg(
         expected_label: "xG",
         actual_width: WIDTH_COST,
         actual_fn: |p| p.goals_scored as f64,
-        expected_fn: |p| p.expected_goals.parse().unwrap_or(0.0),
+        expected_fn: |p| p.expected_goals,
     };
 
     print_expected_stat_table(sort, team_opt, pos_opt, limit, spec).await

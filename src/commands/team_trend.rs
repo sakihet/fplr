@@ -78,13 +78,9 @@ pub async fn handle_team_trend(sort: TeamTrendSortBy, weeks: usize) -> Result<()
                 *gw_pts.entry(*team_id).or_insert(0) += element.stats.total_points;
                 *gw_bps.entry(*team_id).or_insert(0) += element.stats.bps;
 
-                let el_xg: f64 = element.stats.expected_goals.parse().unwrap_or(0.0);
-                let el_xgc: f64 = element.stats.expected_goals_conceded.parse().unwrap_or(0.0);
-                let el_ict: f64 = element.stats.ict_index.parse().unwrap_or(0.0);
-
-                *gw_xg.entry(*team_id).or_insert(0.0) += el_xg;
-                *gw_xgc.entry(*team_id).or_insert(0.0) += el_xgc;
-                *gw_ict.entry(*team_id).or_insert(0.0) += el_ict;
+                *gw_xg.entry(*team_id).or_insert(0.0) += element.stats.expected_goals;
+                *gw_xgc.entry(*team_id).or_insert(0.0) += element.stats.expected_goals_conceded;
+                *gw_ict.entry(*team_id).or_insert(0.0) += element.stats.ict_index;
                 *gw_saves.entry(*team_id).or_insert(0) += element.stats.saves as i64;
             }
         }
@@ -151,30 +147,12 @@ pub async fn handle_team_trend(sort: TeamTrendSortBy, weeks: usize) -> Result<()
 
     // Sort
     rows.sort_by(|a, b| match sort {
-        TeamTrendSortBy::Bps => b
-            .avg_bps
-            .partial_cmp(&a.avg_bps)
-            .unwrap_or(std::cmp::Ordering::Equal),
-        TeamTrendSortBy::Ict => b
-            .avg_ict
-            .partial_cmp(&a.avg_ict)
-            .unwrap_or(std::cmp::Ordering::Equal),
-        TeamTrendSortBy::Pts => b
-            .avg_pts
-            .partial_cmp(&a.avg_pts)
-            .unwrap_or(std::cmp::Ordering::Equal),
-        TeamTrendSortBy::Saves => b
-            .avg_saves
-            .partial_cmp(&a.avg_saves)
-            .unwrap_or(std::cmp::Ordering::Equal),
-        TeamTrendSortBy::Xg => b
-            .avg_xg
-            .partial_cmp(&a.avg_xg)
-            .unwrap_or(std::cmp::Ordering::Equal),
-        TeamTrendSortBy::Xgc => a
-            .avg_xgc
-            .partial_cmp(&b.avg_xgc)
-            .unwrap_or(std::cmp::Ordering::Equal), // Lower is better
+        TeamTrendSortBy::Bps => b.avg_bps.total_cmp(&a.avg_bps),
+        TeamTrendSortBy::Ict => b.avg_ict.total_cmp(&a.avg_ict),
+        TeamTrendSortBy::Pts => b.avg_pts.total_cmp(&a.avg_pts),
+        TeamTrendSortBy::Saves => b.avg_saves.total_cmp(&a.avg_saves),
+        TeamTrendSortBy::Xg => b.avg_xg.total_cmp(&a.avg_xg),
+        TeamTrendSortBy::Xgc => a.avg_xgc.total_cmp(&b.avg_xgc), // Lower is better
     });
 
     let max_pts = rows

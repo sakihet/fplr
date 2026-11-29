@@ -39,8 +39,10 @@ pub struct Element {
     pub element_type: u64,
     pub team: u64,
     pub now_cost: u64,
-    pub selected_by_percent: String,
-    pub form: String,
+    #[serde(default, deserialize_with = "super::de::lenient_f64")]
+    pub selected_by_percent: f64,
+    #[serde(default, deserialize_with = "super::de::lenient_f64")]
+    pub form: f64,
     pub total_points: i64,
     pub news: String,
     pub news_added: Option<String>,
@@ -65,18 +67,29 @@ pub struct Element {
     pub saves: u64,
     pub bonus: u64,
     pub bps: i64,
-    pub influence: String,
-    pub creativity: String,
-    pub threat: String,
-    pub ict_index: String,
+    #[serde(default, deserialize_with = "super::de::lenient_f64")]
+    pub influence: f64,
+    #[serde(default, deserialize_with = "super::de::lenient_f64")]
+    pub creativity: f64,
+    #[serde(default, deserialize_with = "super::de::lenient_f64")]
+    pub threat: f64,
+    #[serde(default, deserialize_with = "super::de::lenient_f64")]
+    pub ict_index: f64,
     pub dreamteam_count: u64,
-    pub value_form: String,
-    pub value_season: String,
-    pub points_per_game: String,
-    pub expected_goals: String,
-    pub expected_assists: String,
-    pub expected_goal_involvements: String,
-    pub expected_goals_conceded: String,
+    #[serde(default, deserialize_with = "super::de::lenient_f64")]
+    pub value_form: f64,
+    #[serde(default, deserialize_with = "super::de::lenient_f64")]
+    pub value_season: f64,
+    #[serde(default, deserialize_with = "super::de::lenient_f64")]
+    pub points_per_game: f64,
+    #[serde(default, deserialize_with = "super::de::lenient_f64")]
+    pub expected_goals: f64,
+    #[serde(default, deserialize_with = "super::de::lenient_f64")]
+    pub expected_assists: f64,
+    #[serde(default, deserialize_with = "super::de::lenient_f64")]
+    pub expected_goal_involvements: f64,
+    #[serde(default, deserialize_with = "super::de::lenient_f64")]
+    pub expected_goals_conceded: f64,
     pub starts: u64,
     pub tackles: u64,
     pub clearances_blocks_interceptions: u64,
@@ -177,19 +190,27 @@ pub struct PlayerHistory {
     pub saves: u64,
     pub bonus: u64,
     pub bps: i64,
-    pub influence: String,
-    pub creativity: String,
-    pub threat: String,
-    pub ict_index: String,
+    #[serde(default, deserialize_with = "super::de::lenient_f64")]
+    pub influence: f64,
+    #[serde(default, deserialize_with = "super::de::lenient_f64")]
+    pub creativity: f64,
+    #[serde(default, deserialize_with = "super::de::lenient_f64")]
+    pub threat: f64,
+    #[serde(default, deserialize_with = "super::de::lenient_f64")]
+    pub ict_index: f64,
     pub clearances_blocks_interceptions: u64,
     pub recoveries: u64,
     pub tackles: u64,
     pub defensive_contribution: u64,
     pub starts: u64,
-    pub expected_goals: String,
-    pub expected_assists: String,
-    pub expected_goal_involvements: String,
-    pub expected_goals_conceded: String,
+    #[serde(default, deserialize_with = "super::de::lenient_f64")]
+    pub expected_goals: f64,
+    #[serde(default, deserialize_with = "super::de::lenient_f64")]
+    pub expected_assists: f64,
+    #[serde(default, deserialize_with = "super::de::lenient_f64")]
+    pub expected_goal_involvements: f64,
+    #[serde(default, deserialize_with = "super::de::lenient_f64")]
+    pub expected_goals_conceded: f64,
     pub value: u64,
     pub transfers_balance: i64,
     pub selected: u64,
@@ -217,15 +238,23 @@ pub struct HistoryPast {
     pub saves: u64,
     pub bonus: u64,
     pub bps: i64,
-    pub influence: String,
-    pub creativity: String,
-    pub threat: String,
-    pub ict_index: String,
+    #[serde(default, deserialize_with = "super::de::lenient_f64")]
+    pub influence: f64,
+    #[serde(default, deserialize_with = "super::de::lenient_f64")]
+    pub creativity: f64,
+    #[serde(default, deserialize_with = "super::de::lenient_f64")]
+    pub threat: f64,
+    #[serde(default, deserialize_with = "super::de::lenient_f64")]
+    pub ict_index: f64,
     pub starts: u64,
-    pub expected_goals: String,
-    pub expected_assists: String,
-    pub expected_goal_involvements: String,
-    pub expected_goals_conceded: String,
+    #[serde(default, deserialize_with = "super::de::lenient_f64")]
+    pub expected_goals: f64,
+    #[serde(default, deserialize_with = "super::de::lenient_f64")]
+    pub expected_assists: f64,
+    #[serde(default, deserialize_with = "super::de::lenient_f64")]
+    pub expected_goal_involvements: f64,
+    #[serde(default, deserialize_with = "super::de::lenient_f64")]
+    pub expected_goals_conceded: f64,
 }
 
 #[derive(Debug, Deserialize, Serialize)]
@@ -253,17 +282,24 @@ pub struct LiveStats {
     pub bps: i64,
     pub clean_sheets: u64,
     pub clearances_blocks_interceptions: u64,
-    pub creativity: String,
+    #[serde(default, deserialize_with = "super::de::lenient_f64")]
+    pub creativity: f64,
     pub defensive_contribution: u64,
-    pub expected_assists: String,
-    pub expected_goal_involvements: String,
-    pub expected_goals: String,
-    pub expected_goals_conceded: String,
+    #[serde(default, deserialize_with = "super::de::lenient_f64")]
+    pub expected_assists: f64,
+    #[serde(default, deserialize_with = "super::de::lenient_f64")]
+    pub expected_goal_involvements: f64,
+    #[serde(default, deserialize_with = "super::de::lenient_f64")]
+    pub expected_goals: f64,
+    #[serde(default, deserialize_with = "super::de::lenient_f64")]
+    pub expected_goals_conceded: f64,
     pub goals_conceded: u64,
     pub goals_scored: u64,
-    pub ict_index: String,
+    #[serde(default, deserialize_with = "super::de::lenient_f64")]
+    pub ict_index: f64,
     pub in_dreamteam: bool,
-    pub influence: String,
+    #[serde(default, deserialize_with = "super::de::lenient_f64")]
+    pub influence: f64,
     pub minutes: u64,
     pub own_goals: u64,
     pub penalties_missed: u64,
@@ -273,7 +309,8 @@ pub struct LiveStats {
     pub saves: u64,
     pub starts: u64,
     pub tackles: u64,
-    pub threat: String,
+    #[serde(default, deserialize_with = "super::de::lenient_f64")]
+    pub threat: f64,
     pub total_points: i64,
     pub yellow_cards: u64,
 }
