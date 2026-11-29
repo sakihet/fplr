@@ -269,7 +269,7 @@ pub async fn handle_my_team(args: MyTeamArgs) -> Result<()> {
             let cost = format!("{:.1}", player.now_cost as f64 / 10.0);
 
             println!(
-                "{:>id_w$}  {:<pos_w$}  {:<name_w$}  {:<team_w$}  {:<opp_w$}  {:>avail_w$}  {:>pts_w$}  {:>cost_w$}  {:>form_w$}  {:<last5_w$}  {:<status_w$}",
+                "{:>id_w$}  {:<pos_w$}  {:<name_w$}  {:<team_w$}  {:<opp_w$}  {:>avail_w$}  {:>pts_w$}  {:>cost_w$}  {:>form_w$.1}  {:<last5_w$}  {:<status_w$}",
                 player.id,
                 pos_name,
                 name_display,

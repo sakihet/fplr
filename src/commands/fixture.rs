@@ -43,8 +43,7 @@ fn compute_team_form(elements: &[crate::models::Element]) -> HashMap<u64, f64> {
             continue;
         }
 
-        let form: f64 = player.form.parse().unwrap_or(0.0);
-        *team_total.entry(player.team).or_insert(0.0) += form;
+        *team_total.entry(player.team).or_insert(0.0) += player.form;
     }
 
     team_total
@@ -151,9 +150,8 @@ pub async fn handle_fixture(args: FixtureArgs) -> Result<()> {
             .collect();
 
         for element in live_data.elements {
-            let xg: f64 = element.stats.expected_goals.parse().unwrap_or(0.0);
             if let Some(&team_id) = element_team_map.get(&element.id) {
-                *team_xg.entry(team_id).or_insert(0.0) += xg;
+                *team_xg.entry(team_id).or_insert(0.0) += element.stats.expected_goals;
             }
         }
     }

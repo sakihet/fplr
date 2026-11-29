@@ -174,11 +174,9 @@ pub async fn handle_sell(args: SellArgs) -> Result<()> {
 
     // Most urgent first; ties go to the player in worse form
     candidates.sort_by(|a, b| {
-        b.score.cmp(&a.score).then_with(|| {
-            let a_form: f64 = a.player.form.parse().unwrap_or(0.0);
-            let b_form: f64 = b.player.form.parse().unwrap_or(0.0);
-            a_form.total_cmp(&b_form)
-        })
+        b.score
+            .cmp(&a.score)
+            .then_with(|| a.player.form.total_cmp(&b.player.form))
     });
 
     println!("\n=== Sell Candidates ===\n");
@@ -252,7 +250,7 @@ pub async fn handle_sell(args: SellArgs) -> Result<()> {
         };
 
         println!(
-            "{:>id_w$}  {:<pos_w$}  {:<name_w$}  {:<team_w$}  {:>cost_w$.1}  {:>form_w$}  {}  {:>min_w$}  {:>avg_w$}  {}  {}",
+            "{:>id_w$}  {:<pos_w$}  {:<name_w$}  {:<team_w$}  {:>cost_w$.1}  {:>form_w$.1}  {}  {:>min_w$}  {:>avg_w$}  {}  {}",
             player.id,
             pos_name,
             player.web_name,

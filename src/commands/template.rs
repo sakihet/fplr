@@ -46,11 +46,7 @@ pub async fn handle_template() -> Result<()> {
             .filter(|e| e.element_type == type_id)
             .collect();
 
-        players.sort_by(|a, b| {
-            let a_sel: f64 = a.selected_by_percent.parse().unwrap_or(0.0);
-            let b_sel: f64 = b.selected_by_percent.parse().unwrap_or(0.0);
-            b_sel.partial_cmp(&a_sel).unwrap()
-        });
+        players.sort_by(|a, b| b.selected_by_percent.total_cmp(&a.selected_by_percent));
 
         for player in players.iter().take(*count) {
             let team_short = team_map
@@ -59,7 +55,6 @@ pub async fn handle_template() -> Result<()> {
                 .unwrap_or("???");
             let cost = player.now_cost as f64 / 10.0;
             total_cost += cost;
-            let sel: f64 = player.selected_by_percent.parse().unwrap_or(0.0);
 
             println!(
                 "{:>id_w$}  {:<name_w$}  {:<team_w$}  {:<pos_w$}  {:>cost_w$.1}  {:>sel_w$.1}  {:>pts_w$}",
@@ -68,7 +63,7 @@ pub async fn handle_template() -> Result<()> {
                 team_short,
                 pos_label,
                 cost,
-                sel,
+                player.selected_by_percent,
                 player.total_points,
                 id_w = WIDTH_ID,
                 name_w = WIDTH_NAME,

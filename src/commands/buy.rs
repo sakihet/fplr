@@ -150,9 +150,8 @@ pub async fn handle_buy(args: BuyArgs) -> Result<()> {
                 return None;
             }
 
-            let xgi: f64 = player.expected_goal_involvements.parse().unwrap_or(0.0);
             let xgi_per_90 = if player.minutes > 0 {
-                xgi / player.minutes as f64 * 90.0
+                player.expected_goal_involvements / player.minutes as f64 * 90.0
             } else {
                 0.0
             };
@@ -161,7 +160,7 @@ pub async fn handle_buy(args: BuyArgs) -> Result<()> {
 
             Some(Candidate {
                 player,
-                form: player.form.parse().unwrap_or(0.0),
+                form: player.form,
                 xgi_per_90,
                 minutes_per_match,
                 fixtures: upcoming,
@@ -285,7 +284,7 @@ fn print_table(rows: &[&Candidate], limit: usize, team_map: &HashMap<u64, String
         };
 
         println!(
-            "{:>id_w$}  {:<pos_w$}  {:<name_w$}  {:<team_w$}  {:>cost_w$.1}  {:>form_w$}  {:>pts_w$}  {:>stat_w$.2}  {:>min_w$.0}  {}  {}",
+            "{:>id_w$}  {:<pos_w$}  {:<name_w$}  {:<team_w$}  {:>cost_w$.1}  {:>form_w$.1}  {:>pts_w$}  {:>stat_w$.2}  {:>min_w$.0}  {}  {}",
             player.id,
             pos_name,
             player.web_name,

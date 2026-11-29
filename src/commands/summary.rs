@@ -135,7 +135,7 @@ fn print_xg(histories: &[PlayerHistory]) {
     );
     for h in histories {
         println!(
-            "{:<gw_w$} {} {:>x_w$} {:>x_w$} {:>x_w$} {:>x_w$}",
+            "{:<gw_w$} {} {:>x_w$.2} {:>x_w$.2} {:>x_w$.2} {:>x_w$.2}",
             h.round,
             color_points(h.total_points),
             h.expected_goals,
@@ -149,22 +149,10 @@ fn print_xg(histories: &[PlayerHistory]) {
     if !histories.is_empty() {
         let n = histories.len() as f64;
         let total_pts: i64 = histories.iter().map(|h| h.total_points).sum();
-        let sum_xg: f64 = histories
-            .iter()
-            .filter_map(|h| h.expected_goals.parse::<f64>().ok())
-            .sum();
-        let sum_xa: f64 = histories
-            .iter()
-            .filter_map(|h| h.expected_assists.parse::<f64>().ok())
-            .sum();
-        let sum_xgi: f64 = histories
-            .iter()
-            .filter_map(|h| h.expected_goal_involvements.parse::<f64>().ok())
-            .sum();
-        let sum_xgc: f64 = histories
-            .iter()
-            .filter_map(|h| h.expected_goals_conceded.parse::<f64>().ok())
-            .sum();
+        let sum_xg: f64 = histories.iter().map(|h| h.expected_goals).sum();
+        let sum_xa: f64 = histories.iter().map(|h| h.expected_assists).sum();
+        let sum_xgi: f64 = histories.iter().map(|h| h.expected_goal_involvements).sum();
+        let sum_xgc: f64 = histories.iter().map(|h| h.expected_goals_conceded).sum();
         println!("{:-<30}", "");
         println!(
             "{:<gw_w$} {:<gw_w$} {:>x_w$.2} {:>x_w$.2} {:>x_w$.2} {:>x_w$.2}",
@@ -205,7 +193,7 @@ fn print_ict(histories: &[PlayerHistory]) {
     );
     for h in histories {
         println!(
-            "{:<gw_w$} {} {:>s_w$} {:>s_w$} {:>s_w$} {:>s_w$}",
+            "{:<gw_w$} {} {:>s_w$.1} {:>s_w$.1} {:>s_w$.1} {:>s_w$.1}",
             h.round,
             color_points(h.total_points),
             h.influence,
@@ -219,22 +207,10 @@ fn print_ict(histories: &[PlayerHistory]) {
     if !histories.is_empty() {
         let n = histories.len() as f64;
         let total_pts: i64 = histories.iter().map(|h| h.total_points).sum();
-        let sum_inf: f64 = histories
-            .iter()
-            .filter_map(|h| h.influence.parse::<f64>().ok())
-            .sum();
-        let sum_cre: f64 = histories
-            .iter()
-            .filter_map(|h| h.creativity.parse::<f64>().ok())
-            .sum();
-        let sum_thr: f64 = histories
-            .iter()
-            .filter_map(|h| h.threat.parse::<f64>().ok())
-            .sum();
-        let sum_ict: f64 = histories
-            .iter()
-            .filter_map(|h| h.ict_index.parse::<f64>().ok())
-            .sum();
+        let sum_inf: f64 = histories.iter().map(|h| h.influence).sum();
+        let sum_cre: f64 = histories.iter().map(|h| h.creativity).sum();
+        let sum_thr: f64 = histories.iter().map(|h| h.threat).sum();
+        let sum_ict: f64 = histories.iter().map(|h| h.ict_index).sum();
         println!("{:-<36}", "");
         println!(
             "{:<gw_w$} {:<gw_w$} {:>s_w$.1} {:>s_w$.1} {:>s_w$.1} {:>s_w$.1}",

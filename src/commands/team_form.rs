@@ -26,7 +26,7 @@ pub async fn handle_team_form(sort_by: &TeamFormSortBy) -> Result<()> {
             continue;
         }
 
-        let form: f64 = player.form.parse().unwrap_or(0.0);
+        let form = player.form;
 
         *team_total_form.entry(player.team).or_insert(0.0) += form;
 

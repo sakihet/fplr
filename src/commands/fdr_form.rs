@@ -63,12 +63,11 @@ fn calculate_team_forms(
         {
             // Even if not fully available, check if the chance is 75% for team_75_forms
             if player.chance_of_playing_next_round == Some(75) {
-                let form: f64 = player.form.parse().unwrap_or(0.0);
-                *team_75_forms.entry(player.team).or_insert(0.0) += form;
+                *team_75_forms.entry(player.team).or_insert(0.0) += player.form;
             }
             continue;
         }
-        let form: f64 = player.form.parse().unwrap_or(0.0);
+        let form = player.form;
         *team_total_forms.entry(player.team).or_insert(0.0) += form;
 
         // If the chance is 75% for available players (though usually 100% if is_available returns true)

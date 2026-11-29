@@ -21,7 +21,7 @@ pub async fn handle_xgc(
         expected_label: "xGC",
         actual_width: WIDTH_COST,
         actual_fn: |p| p.goals_conceded as f64,
-        expected_fn: |p| p.expected_goals_conceded.parse().unwrap_or(0.0),
+        expected_fn: |p| p.expected_goals_conceded,
     };
 
     print_expected_stat_table(sort, team_opt, pos_opt, limit, spec).await

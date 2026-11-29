@@ -152,13 +152,9 @@ pub async fn handle_team_stats(sort_by: &TeamStatsSortBy, last: Option<usize>) -
             let Some(row) = rows.get_mut(team_id) else {
                 continue;
             };
-            row.xg += element.stats.expected_goals.parse::<f64>().unwrap_or(0.0);
+            row.xg += element.stats.expected_goals;
             if goalkeeper_ids.contains(&element.id) {
-                row.xga += element
-                    .stats
-                    .expected_goals_conceded
-                    .parse::<f64>()
-                    .unwrap_or(0.0);
+                row.xga += element.stats.expected_goals_conceded;
             }
         }
     }

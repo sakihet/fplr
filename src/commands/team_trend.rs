@@ -78,13 +78,9 @@ pub async fn handle_team_trend(sort: TeamTrendSortBy, weeks: usize) -> Result<()
                 *gw_pts.entry(*team_id).or_insert(0) += element.stats.total_points;
                 *gw_bps.entry(*team_id).or_insert(0) += element.stats.bps;
 
-                let el_xg: f64 = element.stats.expected_goals.parse().unwrap_or(0.0);
-                let el_xgc: f64 = element.stats.expected_goals_conceded.parse().unwrap_or(0.0);
-                let el_ict: f64 = element.stats.ict_index.parse().unwrap_or(0.0);
-
-                *gw_xg.entry(*team_id).or_insert(0.0) += el_xg;
-                *gw_xgc.entry(*team_id).or_insert(0.0) += el_xgc;
-                *gw_ict.entry(*team_id).or_insert(0.0) += el_ict;
+                *gw_xg.entry(*team_id).or_insert(0.0) += element.stats.expected_goals;
+                *gw_xgc.entry(*team_id).or_insert(0.0) += element.stats.expected_goals_conceded;
+                *gw_ict.entry(*team_id).or_insert(0.0) += element.stats.ict_index;
                 *gw_saves.entry(*team_id).or_insert(0) += element.stats.saves as i64;
             }
         }

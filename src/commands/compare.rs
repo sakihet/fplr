@@ -87,12 +87,12 @@ pub async fn handle_compare(id1: u64, id2: u64) -> Result<()> {
     );
 
     // Selected By %
-    let s1 = p1.selected_by_percent.parse::<f64>().unwrap_or(0.0);
-    let s2 = p2.selected_by_percent.parse::<f64>().unwrap_or(0.0);
+    let s1 = p1.selected_by_percent;
+    let s2 = p2.selected_by_percent;
     print_row(
         "Selected By %",
-        &format!("{}%", p1.selected_by_percent),
-        &format!("{}%", p2.selected_by_percent),
+        &format!("{:.1}%", p1.selected_by_percent),
+        &format!("{:.1}%", p2.selected_by_percent),
         match s1 {
             s if s > s2 => Some(-1),
             s if s < s2 => Some(1),
@@ -101,12 +101,12 @@ pub async fn handle_compare(id1: u64, id2: u64) -> Result<()> {
     );
 
     // Form
-    let f1 = p1.form.parse::<f64>().unwrap_or(0.0);
-    let f2 = p2.form.parse::<f64>().unwrap_or(0.0);
+    let f1 = p1.form;
+    let f2 = p2.form;
     print_row(
         "Form",
-        &p1.form,
-        &p2.form,
+        &format!("{:.1}", p1.form),
+        &format!("{:.1}", p2.form),
         match f1 {
             f if f > f2 => Some(-1),
             f if f < f2 => Some(1),
@@ -115,12 +115,12 @@ pub async fn handle_compare(id1: u64, id2: u64) -> Result<()> {
     );
 
     // PPG
-    let ppg1 = p1.points_per_game.parse::<f64>().unwrap_or(0.0);
-    let ppg2 = p2.points_per_game.parse::<f64>().unwrap_or(0.0);
+    let ppg1 = p1.points_per_game;
+    let ppg2 = p2.points_per_game;
     print_row(
         "Points / Game",
-        &p1.points_per_game,
-        &p2.points_per_game,
+        &format!("{:.1}", p1.points_per_game),
+        &format!("{:.1}", p2.points_per_game),
         match ppg1 {
             p if p > ppg2 => Some(-1),
             p if p < ppg2 => Some(1),
@@ -142,12 +142,12 @@ pub async fn handle_compare(id1: u64, id2: u64) -> Result<()> {
 
     println!("\nExpected Stats:");
     // xG
-    let xg1 = p1.expected_goals.parse::<f64>().unwrap_or(0.0);
-    let xg2 = p2.expected_goals.parse::<f64>().unwrap_or(0.0);
+    let xg1 = p1.expected_goals;
+    let xg2 = p2.expected_goals;
     print_row(
         "Expected Goals (xG)",
-        &p1.expected_goals,
-        &p2.expected_goals,
+        &format!("{:.2}", p1.expected_goals),
+        &format!("{:.2}", p2.expected_goals),
         match xg1 {
             x if x > xg2 => Some(-1),
             x if x < xg2 => Some(1),
@@ -156,12 +156,12 @@ pub async fn handle_compare(id1: u64, id2: u64) -> Result<()> {
     );
 
     // xA
-    let xa1 = p1.expected_assists.parse::<f64>().unwrap_or(0.0);
-    let xa2 = p2.expected_assists.parse::<f64>().unwrap_or(0.0);
+    let xa1 = p1.expected_assists;
+    let xa2 = p2.expected_assists;
     print_row(
         "Expected Assists (xA)",
-        &p1.expected_assists,
-        &p2.expected_assists,
+        &format!("{:.2}", p1.expected_assists),
+        &format!("{:.2}", p2.expected_assists),
         match xa1 {
             x if x > xa2 => Some(-1),
             x if x < xa2 => Some(1),
@@ -170,12 +170,12 @@ pub async fn handle_compare(id1: u64, id2: u64) -> Result<()> {
     );
 
     // xGI
-    let xgi1 = p1.expected_goal_involvements.parse::<f64>().unwrap_or(0.0);
-    let xgi2 = p2.expected_goal_involvements.parse::<f64>().unwrap_or(0.0);
+    let xgi1 = p1.expected_goal_involvements;
+    let xgi2 = p2.expected_goal_involvements;
     print_row(
         "Expected GI (xGI)",
-        &p1.expected_goal_involvements,
-        &p2.expected_goal_involvements,
+        &format!("{:.2}", p1.expected_goal_involvements),
+        &format!("{:.2}", p2.expected_goal_involvements),
         match xgi1 {
             x if x > xgi2 => Some(-1),
             x if x < xgi2 => Some(1),
@@ -184,12 +184,12 @@ pub async fn handle_compare(id1: u64, id2: u64) -> Result<()> {
     );
 
     // xGC (Lower is better)
-    let xgc1 = p1.expected_goals_conceded.parse::<f64>().unwrap_or(0.0);
-    let xgc2 = p2.expected_goals_conceded.parse::<f64>().unwrap_or(0.0);
+    let xgc1 = p1.expected_goals_conceded;
+    let xgc2 = p2.expected_goals_conceded;
     print_row(
         "Expected GC (xGC)",
-        &p1.expected_goals_conceded,
-        &p2.expected_goals_conceded,
+        &format!("{:.2}", p1.expected_goals_conceded),
+        &format!("{:.2}", p2.expected_goals_conceded),
         match xgc1 {
             x if x < xgc2 => Some(-1),
             x if x > xgc2 => Some(1),
@@ -220,12 +220,12 @@ pub async fn handle_compare(id1: u64, id2: u64) -> Result<()> {
     );
 
     // Threat
-    let t1 = p1.threat.parse::<f64>().unwrap_or(0.0);
-    let t2 = p2.threat.parse::<f64>().unwrap_or(0.0);
+    let t1 = p1.threat;
+    let t2 = p2.threat;
     print_row(
         "Threat",
-        &p1.threat,
-        &p2.threat,
+        &format!("{:.1}", p1.threat),
+        &format!("{:.1}", p2.threat),
         match t1 {
             t if t > t2 => Some(-1),
             t if t < t2 => Some(1),
@@ -234,12 +234,12 @@ pub async fn handle_compare(id1: u64, id2: u64) -> Result<()> {
     );
 
     // Creativity
-    let cr1 = p1.creativity.parse::<f64>().unwrap_or(0.0);
-    let cr2 = p2.creativity.parse::<f64>().unwrap_or(0.0);
+    let cr1 = p1.creativity;
+    let cr2 = p2.creativity;
     print_row(
         "Creativity",
-        &p1.creativity,
-        &p2.creativity,
+        &format!("{:.1}", p1.creativity),
+        &format!("{:.1}", p2.creativity),
         match cr1 {
             c if c > cr2 => Some(-1),
             c if c < cr2 => Some(1),
@@ -248,12 +248,12 @@ pub async fn handle_compare(id1: u64, id2: u64) -> Result<()> {
     );
 
     // ICT
-    let ict1 = p1.ict_index.parse::<f64>().unwrap_or(0.0);
-    let ict2 = p2.ict_index.parse::<f64>().unwrap_or(0.0);
+    let ict1 = p1.ict_index;
+    let ict2 = p2.ict_index;
     print_row(
         "ICT Index",
-        &p1.ict_index,
-        &p2.ict_index,
+        &format!("{:.1}", p1.ict_index),
+        &format!("{:.1}", p2.ict_index),
         match ict1 {
             i if i > ict2 => Some(-1),
             i if i < ict2 => Some(1),

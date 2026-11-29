@@ -57,11 +57,7 @@ pub async fn handle_trend(
         .collect();
 
     // Sort by form descending
-    players.sort_by(|a, b| {
-        let a_form: f64 = a.form.parse().unwrap_or(0.0);
-        let b_form: f64 = b.form.parse().unwrap_or(0.0);
-        b_form.partial_cmp(&a_form).unwrap()
-    });
+    players.sort_by(|a, b| b.form.total_cmp(&a.form));
 
     let top_players: Vec<_> = players.into_iter().take(limit).collect();
 
@@ -157,7 +153,7 @@ pub async fn handle_trend(
             format_chance_of_playing(player.chance_of_playing_next_round, &player.news);
 
         println!(
-            "{:>id_w$}  {:<name_w$}  {:<pos_w$}  {:<team_w$}  {:>cost_w$}  {:>sel_w$}  {:>form_w$}  {:>pts_w$}  {:>avail_w$}  {:<trend_w$}",
+            "{:>id_w$}  {:<name_w$}  {:<pos_w$}  {:<team_w$}  {:>cost_w$}  {:>sel_w$.1}  {:>form_w$.1}  {:>pts_w$}  {:>avail_w$}  {:<trend_w$}",
             player.id,
             player.web_name,
             pos_name,
